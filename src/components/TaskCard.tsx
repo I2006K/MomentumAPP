@@ -2,7 +2,7 @@ import React from 'react';
 import { Task, Category } from '../types';
 import { CategoryIcon } from './CategoryIcon';
 import { triggerHaptic, triggerCelebration } from '../services/storage';
-import { Check, Plus, Edit2, Trash2, Copy, Clock, Layers, Sparkles } from 'lucide-react';
+import { Check, Plus, Minus, Edit2, Trash2, Copy, Clock, Layers, Sparkles } from 'lucide-react';
 
 interface TaskCardProps {
   task: Task;
@@ -48,6 +48,17 @@ export const TaskCard: React.FC<TaskCardProps> = ({
         onCompleteWithMemoryPrompt(task);
       }
     }
+
+    onUpdateQuantity(task.id, nextVal);
+  };
+
+  const handleQuickSubtractStep = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (task.currentQuantity <= 0) return;
+
+    triggerHaptic(15);
+    const step = task.stepQuantity || 1;
+    const nextVal = Math.max(0, task.currentQuantity - step);
 
     onUpdateQuantity(task.id, nextVal);
   };
@@ -205,22 +216,44 @@ export const TaskCard: React.FC<TaskCardProps> = ({
           />
         </div>
 
-        {/* Quick Increment Buttons (Requirement: "De 1 en 1, de 100 en 100, etc.") */}
-        {!isCompleted && (
-          <div className="pt-1 flex items-center justify-between gap-2">
-            <span className="text-[11px] text-slate-400 font-medium flex items-center gap-1">
-              <Layers size={12} /> {task.stepModeLabel || `+${task.stepQuantity} ${task.unit}`}
-            </span>
+        {/* Quick Increment & Decrement Buttons */}
+        <div className="pt-1 flex items-center justify-between gap-2 flex-wrap">
+          <span className="text-[11px] text-slate-400 font-medium flex items-center gap-1">
+            <Layers size={12} /> Paso: {task.stepQuantity || 1} {task.unit}
+          </span>
 
+          <div className="flex items-center gap-1.5">
+            {/* Subtract Button */}
+            <button
+              onClick={handleQuickSubtractStep}
+              disabled={task.currentQuantity <= 0}
+              className={`px-3 py-1.5 text-xs font-bold rounded-xl transition-all flex items-center gap-1 ${
+                task.currentQuantity > 0
+                  ? 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 active:scale-95 shadow-sm'
+                  : 'bg-slate-100/50 dark:bg-slate-800/30 text-slate-300 dark:text-slate-600 cursor-not-allowed opacity-50'
+              }`}
+              title={`Restar -${task.stepQuantity || 1} ${task.unit}`}
+            >
+              <Minus size={14} strokeWidth={2.5} />
+              <span>-{task.stepQuantity || 1} {task.unit}</span>
+            </button>
+
+            {/* Add Button */}
             <button
               onClick={handleQuickAddStep}
-              className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold rounded-xl shadow-sm shadow-indigo-500/20 transition-all flex items-center gap-1"
+              disabled={isCompleted}
+              className={`px-3.5 py-1.5 text-xs font-bold rounded-xl transition-all flex items-center gap-1 ${
+                !isCompleted
+                  ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm shadow-indigo-500/20 active:scale-95'
+                  : 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 cursor-default'
+              }`}
+              title={isCompleted ? 'Completado' : `Sumar +${task.stepQuantity || 1} ${task.unit}`}
             >
               <Plus size={14} strokeWidth={2.5} />
               <span>+{task.stepQuantity || 1} {task.unit}</span>
             </button>
           </div>
-        )}
+        </div>
       </div>
     </div>
   );
