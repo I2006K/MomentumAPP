@@ -293,7 +293,7 @@ export default function App() {
   return (
     <div className="min-h-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans flex flex-col antialiased">
       {/* App Navigation Header Bar */}
-      <header className="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 px-4 py-3">
+      <header className="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 header-safe-padding pb-3">
         <div className="max-w-xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold font-heading text-lg shadow-md shadow-indigo-600/30">
@@ -328,7 +328,7 @@ export default function App() {
       </header>
 
       {/* Main View Container */}
-      <main className="flex-1 max-w-xl w-full mx-auto">
+      <main className="flex-1 max-w-xl w-full mx-auto px-safe pb-32">
         {activeTab === 'today' && (
           <TodayView
             tasks={tasks}

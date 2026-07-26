@@ -28,12 +28,54 @@
   background: rgba(156, 163, 175, 0.5);
 }
 
-/* Mobile Safe Areas */
-.pb-safe {
-  padding-bottom: env(safe-area-inset-bottom, 1rem);
-}
+/* Mobile & iOS PWA Safe Areas */
 .pt-safe {
-  padding-top: env(safe-area-inset-top, 0.5rem);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pl-safe {
+  padding-left: env(safe-area-inset-left, 0px);
+}
+.pr-safe {
+  padding-right: env(safe-area-inset-right, 0px);
+}
+.px-safe {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+.py-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.mt-safe {
+  margin-top: env(safe-area-inset-top, 0px);
+}
+.mb-safe {
+  margin-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.top-safe {
+  top: env(safe-area-inset-top, 0px);
+}
+.bottom-safe {
+  bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Header padded for iPhone notch & Dynamic Island */
+.header-safe-padding {
+  padding-top: max(0.75rem, calc(0.5rem + env(safe-area-inset-top, 0px)));
+  padding-left: max(1rem, env(safe-area-inset-left, 1rem));
+  padding-right: max(1rem, env(safe-area-inset-right, 1rem));
+}
+
+/* Bottom Nav bar padded for iPhone Home Indicator */
+.bottom-nav-safe-padding {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0.5rem));
+  padding-left: max(1rem, env(safe-area-inset-left, 1rem));
+  padding-right: max(1rem, env(safe-area-inset-right, 1rem));
 }
 
 /* Glassmorphism utility */

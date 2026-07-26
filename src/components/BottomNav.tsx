@@ -27,8 +27,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({
   };
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg border-t border-slate-200/80 dark:border-slate-800 pb-safe">
-      <div className="max-w-md mx-auto px-4 h-16 flex items-center justify-between relative">
+    <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg border-t border-slate-200/80 dark:border-slate-800 bottom-nav-safe-padding pl-safe pr-safe">
+      <div className="max-w-md mx-auto px-2 h-16 flex items-center justify-between relative">
         {tabs.slice(0, 2).map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;

@@ -38,9 +38,9 @@ export const CategoryDeleteModal: React.FC<CategoryDeleteModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 animate-in fade-in duration-200 px-safe pt-safe pb-safe">
       <div 
-        className="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-rose-200 dark:border-rose-950/50 p-6 space-y-5 relative overflow-hidden"
+        className="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-rose-200 dark:border-rose-950/50 p-6 space-y-5 relative overflow-hidden pb-safe"
         onClick={(e) => e.stopPropagation()}
       >
         <button

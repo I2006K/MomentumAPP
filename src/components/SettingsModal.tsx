@@ -64,9 +64,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 animate-in fade-in duration-200 px-safe pt-safe pb-safe">
       <div 
-        className="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-6 space-y-6 border border-slate-200 dark:border-slate-800 shadow-2xl relative"
+        className="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-6 space-y-6 border border-slate-200 dark:border-slate-800 shadow-2xl relative pb-safe"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
