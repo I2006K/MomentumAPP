@@ -1,0 +1,6 @@
+{
+  "name": "Momentum - Hábitos & Productividad",
+  "description": "Aplicación web PWA responsive para organización diaria, seguimiento de hábitos, diario de felicidad, calendario y museo de recuerdos motivacionales.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
